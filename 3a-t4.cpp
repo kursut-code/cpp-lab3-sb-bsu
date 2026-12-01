@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 using namespace std;
 
 int main() {
@@ -14,6 +15,13 @@ int main() {
             cout << "Enter integer nr. " << i << ": ";
             cin >> number;
 
+            if (cin.fail()) {
+                cout << "Invalid input! Enter an integer." << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                continue;
+            }
+
             sum_k += number;
             i++;
         } while (i <= k);
@@ -24,3 +32,4 @@ int main() {
 
     return 0;
 }
+ 
